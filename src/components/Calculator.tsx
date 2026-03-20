@@ -52,7 +52,7 @@ export function Calculator() {
                 { label: 'Begravning', value: -state.funeralCost, type: 'expense' },
                 { label: 'Kvar efter begravning', value: computed.afterFuneral, type: 'neutral' },
                 { label: 'Bankförsäkring → partner', value: -state.bankInsuranceToPartner, type: 'expense' },
-                { label: 'Belopp som blir lån', value: computed.autoLoan, type: 'loan' },
+                { label: 'Lån till partner (barnens arv)', value: computed.autoLoan, type: 'loan' },
               ]} />
             </div>
           </div>
