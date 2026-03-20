@@ -59,7 +59,7 @@ export function Calculator() {
         </SectionCard>
 
         {/* Loan */}
-        <SectionCard title="Lån" icon={<Receipt className="w-4 h-4 text-loan" />} delay={80}>
+        <SectionCard title="Arvslån till partner" icon={<Receipt className="w-4 h-4 text-loan" />} delay={80}>
           <div className="space-y-4">
             <CurrencyInput
               label="Lånebelopp (redigerbart)"
