@@ -52,6 +52,8 @@ export function useCalculator() {
     const netProceeds = grossProceeds - totalDeductions;
 
     const partnerKeeps = netProceeds - loanToRepay - extraPayout;
+    const childrenTotal = loanToRepay + extraPayout;
+    const perChild = childrenTotal / 2;
 
     return {
       afterFuneral,
@@ -65,6 +67,8 @@ export function useCalculator() {
       totalDeductions,
       netProceeds,
       partnerKeeps,
+      childrenTotal,
+      perChild,
     };
   }, [state]);
 
