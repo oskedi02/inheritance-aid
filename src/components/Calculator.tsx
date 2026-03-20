@@ -131,17 +131,19 @@ export function Calculator() {
         {/* Summary */}
         <SectionCard title="Sammanfattning" icon={<CheckCircle2 className="w-4 h-4 text-income" />} delay={240}>
           <div className="space-y-3">
-            <SummaryRow label="Totalt lånebelopp" value={computed.loanAmount} type="loan" />
+            <h3 className="text-sm font-semibold">Arvslån (livförsäkring → partner)</h3>
+            <SummaryRow label="Totalt arvslån till partner" value={computed.loanAmount} type="loan" />
             <SummaryRow label="Avskrivet belopp" value={computed.forgivenAmount} type="income" />
-            <SummaryRow label="Att återbetala" value={computed.loanToRepay} type="expense" />
+            <SummaryRow label="Partner ska återbetala" value={computed.loanToRepay} type="expense" />
             {computed.extraPayout > 0 && (
-              <SummaryRow label="Extra utbetalning" value={computed.extraPayout} type="loan" />
+              <SummaryRow label="Extra utbetalning till barnen" value={computed.extraPayout} type="loan" />
             )}
 
             <div className="border-t pt-3 mt-3" />
 
-            <SummaryRow label="Netto från bostadsförsäljning" value={computed.netProceeds} type="neutral" />
-            <SummaryRow label="− Återbetalning av lån" value={-computed.loanToRepay} type="expense" />
+            <h3 className="text-sm font-semibold">Bostadsförsäljning</h3>
+            <SummaryRow label="Netto från försäljning" value={computed.netProceeds} type="neutral" />
+            <SummaryRow label="− Återbetalning av arvslån" value={-computed.loanToRepay} type="expense" />
             {computed.extraPayout > 0 && (
               <SummaryRow label="− Extra utbetalning" value={-computed.extraPayout} type="expense" />
             )}
@@ -149,7 +151,7 @@ export function Calculator() {
             <div className="border-t pt-3 mt-3" />
 
             <div className="rounded-xl p-4 finance-highlight-bg">
-              <p className="label-text mb-1">Partner behåller</p>
+              <p className="label-text mb-1">Partner behåller efter försäljning</p>
               <p className={`text-2xl font-bold tabular-nums ${computed.partnerKeeps >= 0 ? 'finance-income' : 'finance-expense'}`}>
                 {formatSEK(computed.partnerKeeps)}
               </p>
@@ -159,11 +161,10 @@ export function Calculator() {
             <div className="space-y-2 pt-2">
               <h3 className="text-sm font-semibold">Vem får vad?</h3>
               <div className="grid grid-cols-1 gap-2">
-                <WhoGetsRow emoji="🏠" label="Partner (efter försäljning)" value={computed.partnerKeeps} />
-                <WhoGetsRow emoji="💰" label="Låneåterbetalning" value={computed.loanToRepay} />
-                {computed.extraPayout > 0 && (
-                  <WhoGetsRow emoji="➕" label="Extra utbetalning" value={computed.extraPayout} />
-                )}
+                <WhoGetsRow emoji="🏠" label="Partner (behåller efter försäljning)" value={computed.partnerKeeps} />
+                <WhoGetsRow emoji="👶👶" label="Barnen totalt (arvslån tillbaka)" value={computed.childrenTotal} />
+                <WhoGetsRow emoji="👶" label="Barn 1" value={computed.perChild} />
+                <WhoGetsRow emoji="👶" label="Barn 2" value={computed.perChild} />
                 {computed.forgivenAmount > 0 && (
                   <WhoGetsRow emoji="🎁" label="Avskrivet (behöver ej betalas)" value={computed.forgivenAmount} />
                 )}
