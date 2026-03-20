@@ -15,17 +15,17 @@ export interface CalculatorState {
 }
 
 const DEFAULTS: CalculatorState = {
-  totalInsurance: 888000,
+  totalInsurance: 1168000,
   funeralCost: 100000,
   bankInsuranceToPartner: 280000,
-  loanOverride: null,
-  houseBuyoutPrice: 6200000,
+  loanOverride: 788000,
+  houseBuyoutPrice: 6500000,
   thresholdSalePrice: 6500000,
   amountForgiven: 100000,
   extraPayoutAbove: 0,
-  mortgage: 0,
-  additionalCosts: 0,
-  salePrice: 6200000,
+  mortgage: 3120000,
+  additionalCosts: 200000,
+  salePrice: 6400000,
 };
 
 export function useCalculator() {
