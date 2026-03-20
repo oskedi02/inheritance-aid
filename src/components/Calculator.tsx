@@ -62,10 +62,10 @@ export function Calculator() {
         <SectionCard title="Arvslån till partner" icon={<Receipt className="w-4 h-4 text-loan" />} delay={80}>
           <div className="space-y-4">
             <CurrencyInput
-              label="Lånebelopp (redigerbart)"
+              label="Arvslån till partner (redigerbart)"
               value={computed.loanAmount}
               onChange={v => update('loanOverride', v)}
-              hint={state.loanOverride !== null ? 'Manuellt värde — rensa för automatisk beräkning' : 'Beräknas automatiskt från försäkringen'}
+              hint={state.loanOverride !== null ? 'Manuellt värde — rensa för automatisk beräkning' : 'Beräknas automatiskt: livförsäkring minus begravning & bankförsäkring'}
               colorClass="finance-loan"
             />
             {state.loanOverride !== null && (
